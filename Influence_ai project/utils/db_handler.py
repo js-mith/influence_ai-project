@@ -1,9 +1,13 @@
 import sqlite3
 import pandas as pd
+import os
 
-DB_FILE = "data/posts.db"
+DB_FILE = os.path.join("data", "posts.db")
 
 def init_db():
+    # ✅ Ensure folder exists even on Streamlit Cloud
+    os.makedirs("data", exist_ok=True)
+    
     conn = sqlite3.connect(DB_FILE)
     conn.execute("""
     CREATE TABLE IF NOT EXISTS posts (
